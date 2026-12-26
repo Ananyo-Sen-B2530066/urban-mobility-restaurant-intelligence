@@ -1,0 +1,9 @@
+pickup_borough,pickups,mean_positive_miles
+Manhattan,9827037,4.56
+Queens,965049,14.36
+Brooklyn,306011,28.33
+Bronx,70406,57.53
+Unknown,23298,3.56
+N/A,4093,29.80
+EWR,1056,4.11
+Staten Island,990,72.92

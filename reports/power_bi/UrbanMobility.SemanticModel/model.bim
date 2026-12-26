@@ -1,0 +1,162 @@
+{
+  "name": "UrbanMobility",
+  "compatibilityLevel": 1600,
+  "model": {
+    "culture": "en-US",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "tables": [
+      {
+        "name": "Monthly",
+        "columns": [
+          {
+            "name": "month",
+            "dataType": "string",
+            "sourceColumn": "month"
+          },
+          {
+            "name": "pickups",
+            "dataType": "int64",
+            "sourceColumn": "pickups"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Monthly",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": "#table(type table [month = text, pickups = Int64.Type], {{\"2025-01-01\", 3475204},\n{\"2025-02-01\", 3577512},\n{\"2025-03-01\", 4145224}})"
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Yellow taxi pickups",
+            "expression": "SUM(Monthly[pickups])"
+          }
+        ]
+      },
+      {
+        "name": "Cuisine",
+        "columns": [
+          {
+            "name": "cuisine",
+            "dataType": "string",
+            "sourceColumn": "cuisine"
+          },
+          {
+            "name": "restaurants",
+            "dataType": "int64",
+            "sourceColumn": "restaurants"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Cuisine",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": "#table(type table [cuisine = text, restaurants = Int64.Type], {{\"American\", 734},\n{\"Chinese\", 447},\n{\"Coffee/Tea\", 404},\n{\"Pizza\", 307},\n{\"Latin American\", 257},\n{\"Bakery Products/Desserts\", 214},\n{\"Mexican\", 202},\n{\"Japanese\", 186},\n{\"Caribbean\", 173},\n{\"Chicken\", 158},\n{\"Italian\", 141},\n{\"Donuts\", 133},\n{\"Hamburgers\", 103},\n{\"Sandwiches\", 98},\n{\"Juice, Smoothies, Fruit Salads\", 92},\n{\"Asian/Asian Fusion\", 91},\n{\"Spanish\", 83},\n{\"Korean\", 80},\n{\"Thai\", 72},\n{\"Jewish/Kosher\", 65},\n{\"Tex-Mex\", 65},\n{\"Indian\", 64},\n{\"Bagels/Pretzels\", 52},\n{\"French\", 52},\n{\"Frozen Desserts\", 47},\n{\"Mediterranean\", 44},\n{\"Middle Eastern\", 42},\n{\"Other\", 42},\n{\"Seafood\", 37},\n{\"Irish\", 29},\n{\"New American\", 29},\n{\"Sandwiches/Salads/Mixed Buffet\", 28},\n{\"Peruvian\", 26},\n{\"Greek\", 25},\n{\"Southeast Asian\", 24},\n{\"Eastern European\", 23},\n{\"African\", 21},\n{\"Salads\", 19},\n{\"Bottled Beverages\", 18},\n{\"Fusion\", 18},\n{\"Steakhouse\", 18},\n{\"Bangladeshi\", 14},\n{\"Chinese/Japanese\", 13},\n{\"Soul Food\", 13},\n{\"Turkish\", 13},\n{\"Filipino\", 12},\n{\"Hotdogs/Pretzels\", 12},\n{\"Pancakes/Waffles\", 11},\n{\"Soups/Salads/Sandwiches\", 11},\n{\"Vegan\", 11},\n{\"Vegetarian\", 11},\n{\"Continental\", 10},\n{\"Barbecue\", 9},\n{\"Brazilian\", 8},\n{\"Hotdogs\", 8},\n{\"Pakistani\", 8},\n{\"Australian\", 7},\n{\"Hawaiian\", 7},\n{\"Russian\", 7},\n{\"Tapas\", 6},\n{\"German\", 5},\n{\"Moroccan\", 5},\n{\"Californian\", 4},\n{\"Creole\", 4},\n{\"Ethiopian\", 4},\n{\"Chinese/Cuban\", 3},\n{\"Fruits/Vegetables\", 3},\n{\"New French\", 3},\n{\"Polish\", 3},\n{\"Armenian\", 2},\n{\"Egyptian\", 2},\n{\"Soups\", 2},\n{\"Basque\", 1},\n{\"Cajun\", 1},\n{\"Chilean\", 1},\n{\"Creole/Cajun\", 1},\n{\"Czech\", 1},\n{\"Indonesian\", 1},\n{\"Lebanese\", 1},\n{\"Nuts/Confectionary\", 1},\n{\"Portuguese\", 1}})"
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Inspected businesses",
+            "expression": "SUM(Cuisine[restaurants])"
+          }
+        ]
+      },
+      {
+        "name": "Zones",
+        "columns": [
+          {
+            "name": "zone",
+            "dataType": "string",
+            "sourceColumn": "zone"
+          },
+          {
+            "name": "borough",
+            "dataType": "string",
+            "sourceColumn": "borough"
+          },
+          {
+            "name": "locationid",
+            "dataType": "int64",
+            "sourceColumn": "locationid"
+          },
+          {
+            "name": "pickups",
+            "dataType": "int64",
+            "sourceColumn": "pickups"
+          },
+          {
+            "name": "dropoffs",
+            "dataType": "int64",
+            "sourceColumn": "dropoffs"
+          },
+          {
+            "name": "inspected_restaurants",
+            "dataType": "int64",
+            "sourceColumn": "inspected_restaurants"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Zones",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": "#table(type table [zone = text, borough = text, locationid = Int64.Type, pickups = Int64.Type, dropoffs = Int64.Type, inspected_restaurants = Int64.Type], {{\"Midtown Center\", \"Manhattan\", 161, 513558, 399917, 60},\n{\"Upper East Side South\", \"Manhattan\", 237, 491956, 447398, 29},\n{\"Upper East Side North\", \"Manhattan\", 236, 456757, 476637, 20},\n{\"JFK Airport\", \"Queens\", 132, 433500, 96702, 0},\n{\"Times Sq/Theatre District\", \"Manhattan\", 230, 377215, 337965, 50},\n{\"Penn Station/Madison Sq West\", \"Manhattan\", 186, 365694, 247075, 94},\n{\"Midtown East\", \"Manhattan\", 162, 360560, 294506, 41},\n{\"Lincoln Square East\", \"Manhattan\", 142, 332383, 298234, 30},\n{\"Union Sq\", \"Manhattan\", 234, 312838, 275872, 44},\n{\"Murray Hill\", \"Manhattan\", 170, 303491, 319626, 36},\n{\"Midtown North\", \"Manhattan\", 163, 296974, 265087, 30},\n{\"East Chelsea\", \"Manhattan\", 68, 295451, 290751, 44},\n{\"Upper West Side South\", \"Manhattan\", 239, 295395, 297128, 35},\n{\"East Village\", \"Manhattan\", 79, 288524, 258587, 99},\n{\"LaGuardia Airport\", \"Queens\", 138, 282859, 104807, 0},\n{\"Clinton East\", \"Manhattan\", 48, 271977, 268530, 77},\n{\"West Village\", \"Manhattan\", 249, 262684, 209270, 51},\n{\"Lenox Hill West\", \"Manhattan\", 141, 249010, 284413, 31},\n{\"Midtown South\", \"Manhattan\", 164, 244916, 234228, 47},\n{\"Lenox Hill East\", \"Manhattan\", 140, 223445, 224845, 19},\n{\"Gramercy\", \"Manhattan\", 107, 222337, 221572, 43},\n{\"Upper West Side North\", \"Manhattan\", 238, 210360, 240047, 16},\n{\"Yorkville West\", \"Manhattan\", 263, 207778, 226865, 29},\n{\"West Chelsea/Hudson Yards\", \"Manhattan\", 246, 206220, 222573, 17},\n{\"Sutton Place/Turtle Bay North\", \"Manhattan\", 229, 179766, 223672, 30},\n{\"Greenwich Village South\", \"Manhattan\", 114, 178162, 125035, 35},\n{\"Flatiron\", \"Manhattan\", 90, 176650, 169764, 31},\n{\"Greenwich Village North\", \"Manhattan\", 113, 163555, 149476, 29},\n{\"Garment District\", \"Manhattan\", 100, 160738, 139034, 46},\n{\"TriBeCa/Civic Center\", \"Manhattan\", 231, 154493, 185980, 56},\n{\"Yorkville East\", \"Manhattan\", 262, 151703, 163552, 13},\n{\"Central Park\", \"Manhattan\", 43, 143764, 105141, 1},\n{\"Lower East Side\", \"Manhattan\", 148, 133904, 135755, 63},\n{\"Little Italy/NoLiTa\", \"Manhattan\", 144, 126937, 117058, 42},\n{\"Kips Bay\", \"Manhattan\", 137, 125384, 148077, 12},\n{\"Lincoln Square West\", \"Manhattan\", 143, 124769, 164073, 7},\n{\"UN/Turtle Bay South\", \"Manhattan\", 233, 122433, 164066, 9},\n{\"Meatpacking/West Village West\", \"Manhattan\", 158, 113255, 115954, 18},\n{\"SoHo\", \"Manhattan\", 211, 97502, 98998, 17},\n{\"Manhattan Valley\", \"Manhattan\", 151, 87613, 96246, 12},\n{\"East Harlem South\", \"Manhattan\", 75, 77336, 129864, 31},\n{\"Battery Park City\", \"Manhattan\", 13, 68188, 79986, 9},\n{\"Clinton West\", \"Manhattan\", 50, 65914, 113324, 12},\n{\"Financial District North\", \"Manhattan\", 87, 65186, 98132, 35},\n{\"Morningside Heights\", \"Manhattan\", 166, 62623, 85198, 20},\n{\"Hudson Sq\", \"Manhattan\", 125, 58573, 62324, 7},\n{\"World Trade Center\", \"Manhattan\", 261, 53400, 54876, 19},\n{\"Central Harlem\", \"Manhattan\", 41, 42870, 70573, 22},\n{\"East Harlem North\", \"Manhattan\", 74, 35948, 78126, 32},\n{\"Financial District South\", \"Manhattan\", 88, 33666, 41525, 25},\n{\"Alphabet City\", \"Manhattan\", 4, 31046, 52204, 10},\n{\"East Elmhurst\", \"Queens\", 70, 30965, 5659, 5},\n{\"Bloomingdale\", \"Manhattan\", 24, 29627, 36404, 10},\n{\"Central Harlem North\", \"Manhattan\", 42, 25768, 55318, 24},\n{\"Two Bridges/Seward Park\", \"Manhattan\", 232, 23637, 59446, 13},\n{\"N/A\", \"Unknown\", 264, 23298, 32199, 0},\n{\"Stuy Town/Peter Cooper Village\", \"Manhattan\", 224, 22090, 47389, 2},\n{\"Chinatown\", \"Manhattan\", 45, 21600, 34014, 47},\n{\"Seaport\", \"Manhattan\", 209, 21404, 30879, 11},\n{\"Long Island City/Hunters Point\", \"Queens\", 145, 18776, 28622, 42},\n{\"Sunnyside\", \"Queens\", 226, 17847, 18523, 40},\n{\"Astoria\", \"Queens\", 7, 16258, 26915, 95},\n{\"Hamilton Heights\", \"Manhattan\", 116, 16114, 32871, 35},\n{\"Washington Heights South\", \"Manhattan\", 244, 15994, 47244, 43},\n{\"Williamsburg (North Side)\", \"Brooklyn\", 255, 15223, 26308, 34},\n{\"Crown Heights North\", \"Brooklyn\", 61, 15119, 23101, 45},\n{\"Williamsburg (South Side)\", \"Brooklyn\", 256, 12073, 23031, 27},\n{\"Manhattanville\", \"Manhattan\", 152, 11958, 19091, 11},\n{\"East New York\", \"Brooklyn\", 76, 11698, 13891, 26},\n{\"Fort Greene\", \"Brooklyn\", 97, 11560, 16185, 49},\n{\"Downtown Brooklyn/MetroTech\", \"Brooklyn\", 65, 11508, 15221, 26},\n{\"Brooklyn Heights\", \"Brooklyn\", 33, 11146, 26618, 19},\n{\"Park Slope\", \"Brooklyn\", 181, 10693, 29439, 64},\n{\"Boerum Hill\", \"Brooklyn\", 25, 10674, 18855, 21},\n{\"Jamaica\", \"Queens\", 130, 10672, 11314, 55},\n{\"Jackson Heights\", \"Queens\", 129, 10196, 15781, 71},\n{\"Greenpoint\", \"Brooklyn\", 112, 10051, 25312, 35},\n{\"Bushwick South\", \"Brooklyn\", 37, 9859, 16445, 25},\n{\"East Williamsburg\", \"Brooklyn\", 80, 9491, 14853, 33},\n{\"DUMBO/Vinegar Hill\", \"Brooklyn\", 66, 9364, 14257, 15},\n{\"Prospect-Lefferts Gardens\", \"Brooklyn\", 188, 9325, 13088, 16},\n{\"South Ozone Park\", \"Queens\", 216, 8913, 14097, 36},\n{\"Flatbush/Ditmas Park\", \"Brooklyn\", 89, 8566, 13378, 36},\n{\"Long Island City/Queens Plaza\", \"Queens\", 146, 8312, 8351, 20},\n{\"Richmond Hill\", \"Queens\", 197, 8044, 7908, 18},\n{\"Bedford\", \"Brooklyn\", 17, 7977, 14658, 36},\n{\"Stuyvesant Heights\", \"Brooklyn\", 225, 7743, 13491, 32},\n{\"Canarsie\", \"Brooklyn\", 39, 7535, 9042, 19},\n{\"Elmhurst\", \"Queens\", 82, 7459, 11076, 67},\n{\"Clinton Hill\", \"Brooklyn\", 49, 6988, 16251, 31},\n{\"Woodside\", \"Queens\", 260, 6970, 9236, 31},\n{\"Mott Haven/Port Morris\", \"Bronx\", 168, 6925, 7204, 10},\n{\"Forest Hills\", \"Queens\", 95, 6798, 15147, 49},\n{\"Bushwick North\", \"Brooklyn\", 36, 6660, 10346, 26},\n{\"Brownsville\", \"Brooklyn\", 35, 6544, 6766, 20},\n{\"Queensbridge/Ravenswood\", \"Queens\", 193, 6376, 7500, 7},\n{\"Washington Heights North\", \"Manhattan\", 243, 6284, 29596, 28},\n{\"Old Astoria\", \"Queens\", 179, 6266, 10415, 20},\n{\"East Flatbush/Remsen Village\", \"Brooklyn\", 72, 6128, 6175, 15},\n{\"Ocean Hill\", \"Brooklyn\", 177, 5353, 5822, 12},\n{\"Steinway\", \"Queens\", 223, 5266, 14367, 42},\n{\"Flatlands\", \"Brooklyn\", 91, 5157, 6066, 16},\n{\"East Flatbush/Farragut\", \"Brooklyn\", 71, 4869, 5585, 19},\n{\"Baisley Park\", \"Queens\", 10, 4725, 10977, 10},\n{\"Maspeth\", \"Queens\", 157, 4619, 6129, 17},\n{\"Ridgewood\", \"Queens\", 198, 4485, 8706, 61},\n{\"Crown Heights South\", \"Brooklyn\", 62, 4448, 6708, 12},\n{\"Sunset Park West\", \"Brooklyn\", 228, 4317, 7504, 28},\n{\"South Jamaica\", \"Queens\", 215, 4120, 5121, 9},\n{\"West Concourse\", \"Bronx\", 247, 4113, 4034, 30},\n{\"Outside of NYC\", \"N/A\", 265, 4093, 37338, 0},\n{\"Prospect Heights\", \"Brooklyn\", 189, 4042, 10249, 25},\n{\"Bay Ridge\", \"Brooklyn\", 14, 3891, 9427, 51},\n{\"East Concourse/Concourse Village\", \"Bronx\", 69, 3659, 4643, 19},\n{\"Cobble Hill\", \"Brooklyn\", 52, 3500, 7079, 8},\n{\"Erasmus\", \"Brooklyn\", 85, 3487, 4378, 19},\n{\"Carroll Gardens\", \"Brooklyn\", 40, 3426, 9086, 19},\n{\"Red Hook\", \"Brooklyn\", 195, 3360, 4819, 3},\n{\"Melrose South\", \"Bronx\", 159, 3221, 3614, 8},\n{\"Woodhaven\", \"Queens\", 258, 3189, 4644, 24},\n{\"Cypress Hills\", \"Brooklyn\", 63, 3123, 4215, 17},\n{\"Briarwood/Jamaica Hills\", \"Queens\", 28, 3107, 5322, 15},\n{\"Battery Park\", \"Manhattan\", 12, 3052, 4499, 0},\n{\"Borough Park\", \"Brooklyn\", 26, 3003, 5497, 17},\n{\"East New York/Pennsylvania Avenue\", \"Brooklyn\", 77, 3001, 3593, 6},\n{\"Saint Albans\", \"Queens\", 205, 2977, 5443, 10},\n{\"Kew Gardens\", \"Queens\", 134, 2941, 4809, 9},\n{\"Soundview/Castle Hill\", \"Bronx\", 213, 2935, 3154, 12},\n{\"Rego Park\", \"Queens\", 196, 2922, 4811, 9},\n{\"Flushing\", \"Queens\", 92, 2785, 8163, 99},\n{\"Elmhurst/Maspeth\", \"Queens\", 83, 2677, 3591, 20},\n{\"Springfield Gardens South\", \"Queens\", 219, 2640, 5087, 3},\n{\"Gowanus\", \"Brooklyn\", 106, 2624, 4073, 8},\n{\"Corona\", \"Queens\", 56, 2614, 5432, 13},\n{\"Williamsbridge/Olinville\", \"Bronx\", 254, 2538, 2800, 21},\n{\"Inwood\", \"Manhattan\", 127, 2524, 13331, 26},\n{\"Marine Park/Mill Basin\", \"Brooklyn\", 155, 2499, 4363, 22},\n{\"Coney Island\", \"Brooklyn\", 55, 2475, 3883, 12},\n{\"Parkchester\", \"Bronx\", 182, 2405, 2128, 7},\n{\"Morrisania/Melrose\", \"Bronx\", 167, 2402, 2402, 9},\n{\"Mount Hope\", \"Bronx\", 169, 2388, 2795, 19},\n{\"Co-Op City\", \"Bronx\", 51, 2355, 3119, 16},\n{\"University Heights/Morris Heights\", \"Bronx\", 235, 2288, 2628, 15},\n{\"Midwood\", \"Brooklyn\", 165, 2265, 4214, 5},\n{\"Kensington\", \"Brooklyn\", 133, 2253, 3721, 8},\n{\"Springfield Gardens North\", \"Queens\", 218, 2189, 3824, 4},\n{\"Queens Village\", \"Queens\", 191, 2169, 3777, 17},\n{\"Starrett City\", \"Brooklyn\", 222, 2033, 2303, 4},\n{\"Middle Village\", \"Queens\", 160, 2008, 4089, 5},\n{\"Sheepshead Bay\", \"Brooklyn\", 210, 1960, 3055, 17},\n{\"Soundview/Bruckner\", \"Bronx\", 212, 1954, 1579, 15},\n{\"Highbridge\", \"Bronx\", 119, 1944, 2396, 10},\n{\"East Tremont\", \"Bronx\", 78, 1858, 2289, 11},\n{\"Bedford Park\", \"Bronx\", 18, 1832, 2477, 32},\n{\"Bensonhurst West\", \"Brooklyn\", 22, 1804, 3283, 49},\n{\"Hunts Point\", \"Bronx\", 126, 1765, 2076, 15},\n{\"North Corona\", \"Queens\", 173, 1719, 2972, 35},\n{\"Van Nest/Morris Park\", \"Bronx\", 242, 1716, 2552, 22},\n{\"Westchester Village/Unionport\", \"Bronx\", 250, 1715, 1721, 21},\n{\"Homecrest\", \"Brooklyn\", 123, 1707, 3165, 21},\n{\"South Williamsburg\", \"Brooklyn\", 217, 1703, 4573, 3},\n{\"Claremont/Bathgate\", \"Bronx\", 47, 1671, 1879, 10},\n{\"Far Rockaway\", \"Queens\", 86, 1630, 3094, 6},\n{\"West Farms/Bronx River\", \"Bronx\", 248, 1624, 1369, 15},\n{\"Jamaica Estates\", \"Queens\", 131, 1621, 2966, 16},\n{\"Flushing Meadows-Corona Park\", \"Queens\", 93, 1619, 6615, 0},\n{\"Hillcrest/Pomonok\", \"Queens\", 121, 1594, 3527, 8},\n{\"Glendale\", \"Queens\", 102, 1579, 3090, 6},\n{\"Van Cortlandt Village\", \"Bronx\", 241, 1567, 2399, 6},\n{\"Ozone Park\", \"Queens\", 180, 1546, 2445, 15},\n{\"Brooklyn Navy Yard\", \"Brooklyn\", 34, 1531, 1652, 3},\n{\"Woodlawn/Wakefield\", \"Bronx\", 259, 1528, 1666, 21},\n{\"Kew Gardens Hills\", \"Queens\", 135, 1524, 3752, 9},\n{\"Sunset Park East\", \"Brooklyn\", 227, 1523, 3177, 52},\n{\"Hammels/Arverne\", \"Queens\", 117, 1457, 2124, 6},\n{\"Norwood\", \"Bronx\", 174, 1439, 2438, 21},\n{\"Spuyten Duyvil/Kingsbridge\", \"Bronx\", 220, 1424, 4095, 26},\n{\"Howard Beach\", \"Queens\", 124, 1410, 3233, 6},\n{\"Crotona Park East\", \"Bronx\", 60, 1374, 1263, 3},\n{\"Windsor Terrace\", \"Brooklyn\", 257, 1315, 4731, 8},\n{\"Schuylerville/Edgewater Park\", \"Bronx\", 208, 1275, 2303, 23},\n{\"Longwood\", \"Bronx\", 147, 1258, 1439, 5},\n{\"Eastchester\", \"Bronx\", 81, 1245, 1354, 10},\n{\"Kingsbridge Heights\", \"Bronx\", 136, 1239, 1781, 10},\n{\"Bensonhurst East\", \"Brooklyn\", 21, 1235, 2298, 25},\n{\"Madison\", \"Brooklyn\", 149, 1213, 2480, 14},\n{\"Brighton Beach\", \"Brooklyn\", 29, 1134, 2237, 10},\n{\"Laurelton\", \"Queens\", 139, 1122, 2606, 9},\n{\"Rosedale\", \"Queens\", 203, 1115, 2700, 6},\n{\"Newark Airport\", \"EWR\", 1, 1056, 21181, 0},\n{\"Belmont\", \"Bronx\", 20, 1049, 1978, 39},\n{\"Gravesend\", \"Brooklyn\", 108, 1022, 1537, 7},\n{\"Bronxdale\", \"Bronx\", 32, 1014, 1452, 16},\n{\"Dyker Heights\", \"Brooklyn\", 67, 995, 2035, 13},\n{\"Columbia Street\", \"Brooklyn\", 54, 959, 2502, 4},\n{\"Pelham Parkway\", \"Bronx\", 185, 957, 1757, 17},\n{\"Bellerose\", \"Queens\", 19, 941, 1859, 9},\n{\"Fordham South\", \"Bronx\", 94, 920, 1195, 16},\n{\"Hollis\", \"Queens\", 122, 908, 1465, 9},\n{\"College Point\", \"Queens\", 53, 886, 2302, 9},\n{\"Cambria Heights\", \"Queens\", 38, 868, 2500, 1},\n{\"Roosevelt Island\", \"Manhattan\", 202, 834, 4893, 1},\n{\"Allerton/Pelham Gardens\", \"Bronx\", 3, 792, 1238, 8},\n{\"Murray Hill-Queens\", \"Queens\", 171, 773, 2388, 38},\n{\"Whitestone\", \"Queens\", 252, 770, 2398, 13},\n{\"Riverdale/North Riverdale/Fieldston\", \"Bronx\", 200, 768, 3389, 6},\n{\"Glen Oaks\", \"Queens\", 101, 731, 1369, 4},\n{\"Bath Beach\", \"Brooklyn\", 11, 715, 1178, 8},\n{\"Manhattan Beach\", \"Brooklyn\", 150, 664, 1392, 5},\n{\"Bayside\", \"Queens\", 16, 662, 2433, 37},\n{\"Ocean Parkway South\", \"Brooklyn\", 178, 651, 1359, 4},\n{\"Queensboro Hill\", \"Queens\", 192, 638, 1598, 6},\n{\"Prospect Park\", \"Brooklyn\", 190, 637, 1323, 0},\n{\"Fresh Meadows\", \"Queens\", 98, 621, 1771, 7},\n{\"Saint Michaels Cemetery/Woodside\", \"Queens\", 207, 603, 515, 0},\n{\"Randalls Island\", \"Manhattan\", 194, 557, 1103, 0},\n{\"Rockaway Park\", \"Queens\", 201, 522, 1284, 8},\n{\"Oakland Gardens\", \"Queens\", 175, 510, 1519, 1},\n{\"Pelham Bay\", \"Bronx\", 183, 483, 767, 10},\n{\"Marble Hill\", \"Manhattan\", 153, 387, 582, 2},\n{\"Auburndale\", \"Queens\", 9, 382, 1251, 10},\n{\"Douglaston\", \"Queens\", 64, 374, 1433, 16},\n{\"Bay Terrace/Fort Totten\", \"Queens\", 15, 356, 1407, 9},\n{\"East Flushing\", \"Queens\", 73, 340, 1171, 13},\n{\"Arrochar/Fort Wadsworth\", \"Staten Island\", 6, 282, 312, 0},\n{\"Van Cortlandt Park\", \"Bronx\", 240, 212, 400, 1},\n{\"Bronx Park\", \"Bronx\", 31, 187, 505, 0},\n{\"Inwood Hill Park\", \"Manhattan\", 128, 173, 1269, 0},\n{\"Corona\", \"Queens\", 57, 170, 271, 1},\n{\"Marine Park/Floyd Bennett Field\", \"Brooklyn\", 154, 166, 1189, 0},\n{\"Forest Park/Highland Park\", \"Queens\", 96, 159, 413, 0},\n{\"Highbridge Park\", \"Manhattan\", 120, 133, 769, 0},\n{\"Stapleton\", \"Staten Island\", 221, 133, 228, 9},\n{\"City Island\", \"Bronx\", 46, 130, 266, 2},\n{\"South Beach/Dongan Hills\", \"Staten Island\", 214, 117, 271, 3},\n{\"Country Club\", \"Bronx\", 58, 115, 287, 1},\n{\"Grymes Hill/Clifton\", \"Staten Island\", 115, 76, 129, 1},\n{\"Astoria Park\", \"Queens\", 8, 75, 137, 0},\n{\"Bloomfield/Emerson Hill\", \"Staten Island\", 23, 73, 173, 6},\n{\"Willets Point\", \"Queens\", 253, 73, 138, 1},\n{\"New Dorp/Midland Beach\", \"Staten Island\", 172, 68, 154, 12},\n{\"Pelham Bay Park\", \"Bronx\", 184, 63, 121, 0},\n{\"Heartland Village/Todt Hill\", \"Staten Island\", 118, 60, 228, 11},\n{\"Broad Channel\", \"Queens\", 30, 55, 127, 0},\n{\"Crotona Park\", \"Bronx\", 59, 54, 82, 0},\n{\"Breezy Point/Fort Tilden/Riis Beach\", \"Queens\", 27, 38, 182, 0},\n{\"Westerleigh\", \"Staten Island\", 251, 38, 129, 16},\n{\"Saint George/New Brighton\", \"Staten Island\", 206, 33, 183, 13},\n{\"Mariners Harbor\", \"Staten Island\", 156, 27, 118, 3},\n{\"Green-Wood Cemetery\", \"Brooklyn\", 111, 26, 103, 0},\n{\"West Brighton\", \"Staten Island\", 245, 22, 96, 8},\n{\"Jamaica Bay\", \"Queens\", 2, 14, 15, 0},\n{\"Oakwood\", \"Staten Island\", 176, 13, 66, 2},\n{\"Great Kills\", \"Staten Island\", 109, 11, 64, 13},\n{\"Port Richmond\", \"Staten Island\", 187, 11, 56, 4},\n{\"Charleston/Tottenville\", \"Staten Island\", 44, 8, 42, 9},\n{\"Eltingville/Annadale/Prince's Bay\", \"Staten Island\", 84, 7, 73, 3},\n{\"Arden Heights\", \"Staten Island\", 5, 5, 21, 2},\n{\"Rikers Island\", \"Bronx\", 199, 5, 0, 0},\n{\"Rossville/Woodrow\", \"Staten Island\", 204, 5, 26, 3},\n{\"Freshkills Park\", \"Staten Island\", 99, 1, 0, 0},\n{\"Governor's Island/Ellis Island/Liberty Island\", \"Manhattan\", 103, 0, 0, 0},\n{\"Governor's Island/Ellis Island/Liberty Island\", \"Manhattan\", 104, 0, 0, 0},\n{\"Governor's Island/Ellis Island/Liberty Island\", \"Manhattan\", 105, 0, 2, 0},\n{\"Great Kills Park\", \"Staten Island\", 110, 0, 0, 0}})"
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Pickups",
+            "expression": "SUM(Zones[pickups])"
+          },
+          {
+            "name": "Drop-offs",
+            "expression": "SUM(Zones[dropoffs])"
+          },
+          {
+            "name": "Mapped inspected businesses",
+            "expression": "SUM(Zones[inspected_restaurants])"
+          }
+        ]
+      },
+      {
+        "name": "Grades",
+        "columns": [
+          {
+            "name": "grade",
+            "dataType": "string",
+            "sourceColumn": "grade"
+          },
+          {
+            "name": "events",
+            "dataType": "int64",
+            "sourceColumn": "events"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Grades",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": "#table(type table [grade = text, events = Int64.Type], {{\"A\", 2915},\n{\"Not recorded\", 2477},\n{\"B\", 387},\n{\"C\", 173},\n{\"P\", 63},\n{\"N\", 47},\n{\"Z\", 4}})"
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Inspection events",
+            "expression": "SUM(Grades[events])"
+          }
+        ]
+      }
+    ]
+  }
+}

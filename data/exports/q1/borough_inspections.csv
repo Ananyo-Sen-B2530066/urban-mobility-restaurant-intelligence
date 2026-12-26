@@ -1,0 +1,7 @@
+borough,events,restaurants,scored,mean_score
+Manhattan,2236,1838,1914,17.26
+Queens,1549,1237,1326,20.16
+Brooklyn,1426,1204,1269,16.17
+Bronx,669,558,594,17.76
+Staten Island,133,118,118,15.84
+Unmapped,53,48,48,18.10

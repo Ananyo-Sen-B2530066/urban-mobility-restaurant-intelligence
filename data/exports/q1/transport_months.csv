@@ -1,0 +1,4 @@
+month,pickups,mean_positive_miles,mean_positive_minutes,mean_nonnegative_fare_usd,mean_card_tip_usd
+2025-01-01,3475204,6.01,15.04,18.32,4.11
+2025-02-01,3577512,6.20,15.43,18.16,4.07
+2025-03-01,4145224,6.75,16.08,19.28,4.26
