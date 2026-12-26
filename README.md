@@ -3,9 +3,7 @@
 A Q1 2025 analysis of NYC yellow taxis and restaurant inspection coverage, built with PostgreSQL 18, PostGIS, Python and Excel.
 
 - **Read:** [final findings](reports/final/q1_findings.md)
-- **Explore:** [standalone dashboard](reports/q1_dashboard.html) — download/open locally in a browser; no server, Windows installation or internet connection required.
-- **Preview:** [dashboard screenshot](reports/final/dashboard_preview.png).
-- **Power BI:** [four-page project](reports/power_bi/UrbanMobility.pbip). Keep its `.Report` and `.SemanticModel` folders beside the `.pbip` file. On a Windows machine with a current Power BI Desktop version supporting PBIP/PBIR, open the project and refresh to load its embedded Q1 aggregate snapshot. No database credentials or Mac file paths are embedded. Desktop rendering and `.pbix` export have not been tested on this Mac.
+- **Power BI on Windows:** [import guide and verification totals](reports/power_bi/README.md). The dashboard will be authored in Power BI Desktop; the repository supplies its inputs.
 - **Analyze:** [transportation workbook](reports/excel/q1_transportation.xlsx), [restaurant workbook](reports/excel/q1_restaurants.xlsx), [Q1 CSVs](data/exports/q1/).
 - **Model:** [entity relationships](docs/erd/model.md), [dictionary and methodology](docs/data_dictionary/model.md), [source checks](sql/validation/q1_quality.sql).
 - **January pilot:** [findings](reports/final/january_2025_findings.md) and [zone comparison](reports/excel/january_2025_zone_comparison.xlsx).
@@ -22,10 +20,9 @@ psql -X -v ON_ERROR_STOP=1 -d urban_mobility -f sql/schema/restaurant_model.sql
 psql -X -v ON_ERROR_STOP=1 -d urban_mobility -f sql/views/q1_reporting.sql
 psql -X -v ON_ERROR_STOP=1 -d urban_mobility -f sql/validation/q1_quality.sql
 python3 scripts/report_q1.py
-python3 scripts/power_bi_project.py
 ```
 
-The report script checks trip totals across months, hours, boroughs and endpoints; inspection totals across months, grades and boroughs; and mapped vs unmapped restaurants. It writes the ten Q1 CSVs, two workbooks and four-tab dashboard from the same SQL results. The Power BI project generator uses the reconciled aggregate CSVs to build portable import tables, DAX measures and four report pages. Its pages use separate aggregate tables to avoid accidental cross-grain joins. A refresh in Desktop loads the embedded snapshot; rerun both scripts to update it from PostgreSQL.
+The report script checks trip totals across months, hours, boroughs and endpoints; inspection totals across months, grades and boroughs; and mapped vs unmapped restaurants. It writes ten Q1 CSVs and two Excel workbooks. A Windows user can import those CSVs without installing PostgreSQL or running the refresh scripts.
 
 ## Rebuild the database from source snapshots
 

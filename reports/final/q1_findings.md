@@ -32,4 +32,4 @@ American (734), Chinese (447), and Coffee/Tea (404) were the three most frequent
 
 Pickup and drop-off counts describe the same yellow taxi trips, grouped by their respective endpoints. Restaurant counts refer to distinct businesses inspected **during this quarter**, not all active restaurants. Density divides that count by the full taxi-zone polygon area. Zone overlap is descriptive; neither passenger destinations after a trip nor restaurant revenue is observed.
 
-Explore the [dashboard](../q1_dashboard.html), [transportation workbook](../excel/q1_transportation.xlsx), [restaurant workbook](../excel/q1_restaurants.xlsx), or [underlying tables](../../data/exports/q1/).
+Explore the [transportation workbook](../excel/q1_transportation.xlsx), [restaurant workbook](../excel/q1_restaurants.xlsx), or [underlying tables](../../data/exports/q1/). To build the dashboard on Windows, use the [Power BI import guide](../power_bi/README.md).

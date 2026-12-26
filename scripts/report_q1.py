@@ -1,16 +1,12 @@
-"""Refresh Q1 exports, workbooks, and the standalone HTML dashboard from PostgreSQL."""
+"""Refresh Q1 exports and workbooks from PostgreSQL."""
 import csv
-import html
 import io
-import json
 import os
 import shutil
 import subprocess
 from decimal import Decimal
 from pathlib import Path
 
-import plotly.graph_objects as go
-from plotly.offline import get_plotlyjs
 from openpyxl import Workbook, load_workbook
 from openpyxl.chart import BarChart, Reference
 from openpyxl.styles import Font, PatternFill
@@ -81,65 +77,6 @@ def workbook(path, sheets, chart_sheet, category, metric):
     check.close()
 
 
-def bars(rows, x, y):
-    return go.Figure(go.Bar(x=[r[x] for r in rows],y=[number(r[y]) for r in rows]))
-
-
-def dashboard(data, path):
-    zones = [r for r in data["Zones"] if int(r["locationid"]) <= 263]
-    scatter = go.Figure()
-    for borough in sorted({r["borough"] for r in zones}):
-        rows = [r for r in zones if r["borough"] == borough]
-        scatter.add_scatter(name=borough,mode="markers",text=[r["zone"] for r in rows],
-            x=[int(r["pickups"]) for r in rows],y=[int(r["inspected_restaurants"]) for r in rows],
-            hovertemplate="%{text}<br>%{x:,} pickups<br>%{y} inspected restaurants<extra></extra>")
-    scatter.update_xaxes(title="Yellow taxi pickups")
-    scatter.update_yaxes(title="Distinct restaurants inspected")
-    hours = go.Figure()
-    for kind in ("Weekday","Weekend"):
-        rows = [r for r in data["Hour profile"] if r["day_type"] == kind]
-        hours.add_scatter(name=kind,x=[int(r["hour"]) for r in rows],y=[float(r["mean_per_day"]) for r in rows])
-    hours.update_xaxes(title="NYC pickup hour")
-    hours.update_yaxes(title="Average pickups per day")
-    panels = [
-        ("Transportation", [("Monthly pickups",bars(data["Transport months"],"month","pickups")),("Weekday vs weekend",hours)]),
-        ("Restaurants", [("Top 12 cuisines of inspected restaurants",bars(data["Cuisines"][:12],"cuisine","restaurants")),
-                          ("Inspected restaurants by mapped borough",bars(data["Borough inspections"],"borough","restaurants"))]),
-        ("Geography", [("Zone comparison · click a borough in the legend to toggle it",scatter),
-                      ("Top 12 zones by inspected restaurants per km²",bars(sorted(zones,key=lambda r:float(r["inspected_restaurants_per_km2"]),reverse=True)[:12],"zone","inspected_restaurants_per_km2"))]),
-        ("Inspections", [("Inspection grades (event counts)",bars(data["Grades"],"grade","events")),
-                         ("Most recorded violation codes (rows by code, description and critical flag)",bars(data["Violations"][:12],"violation_code","recorded_rows"))]),
-    ]
-    buttons,plots=[],[]
-    for i,(name,figures) in enumerate(panels):
-        buttons.append(f'<button onclick="show({i})">{name}</button>')
-        for title,fig in figures:
-            fig.update_layout(title=title,template="plotly_white",height=410,margin=dict(b=100))
-        plots.append([json.loads(fig.to_json()) for _,fig in figures])
-    # Draw the actual projected boundaries without a web map or an external tile server.
-    query = """SELECT locationid, ST_AsSVG(ST_SimplifyPreserveTopology(geom,120),0,0) AS path
-        FROM staging.taxi_zone_boundary ORDER BY locationid"""
-    shapes = subprocess.check_output([PSQL,"-X","--csv","-v","ON_ERROR_STOP=1","-d","urban_mobility","-c",query],text=True)
-    by_id = {r["locationid"]:r for r in zones}
-    paths = []
-    for shape in csv.DictReader(io.StringIO(shapes)):
-        r = by_id[shape["locationid"]]
-        density = float(r["inspected_restaurants_per_km2"])
-        color = "#eceff1" if density == 0 else "#b2dfdb" if density < 10 else "#4db6ac" if density < 50 else "#00695c"
-        tip = html.escape(f"{r['zone']}: {density:.2f} inspected restaurants/km²; {int(r['pickups']):,} pickups")
-        paths.append(f'<path d="{shape["path"]}" fill="{color}" stroke="white" stroke-width="100"><title>{tip}</title></path>')
-    bbox = subprocess.check_output([PSQL,"-XAt","-d","urban_mobility","-c",
-        "SELECT concat_ws(' ',ST_XMin(e),-ST_YMax(e),ST_XMax(e)-ST_XMin(e),ST_YMax(e)-ST_YMin(e)) FROM (SELECT ST_Extent(geom) e FROM staging.taxi_zone_boundary) b"],text=True).strip()
-    map_html = '<h2>Inspected restaurants per km²</h2><p>Gray: zero · light teal: below 10 · teal: 10–49.99 · dark teal: 50 or more. Hover over a zone for counts.</p>'+f'<svg aria-label="NYC taxi-zone density map" width="100%" height="480" viewBox="{bbox}">'+"".join(paths)+"</svg>"
-    path.write_text("""<!doctype html><html lang="en"><meta charset="utf-8"><title>NYC mobility · Q1 2025</title>
-<style>body{font:16px system-ui;margin:3vw;color:#173e4d}button{padding:.6em;margin-right:.5em}button[aria-pressed=true]{background:#174865;color:white}</style>
-<h1>NYC yellow taxis and restaurant inspections</h1><p>January–March 2025 · Inspection coverage does not measure all operating restaurants.</p><nav>"""
-        +"".join(buttons)+'</nav><main></main><script>'+get_plotlyjs()+'</script><script>const pages='
-        +json.dumps(plots).replace("<","\\u003c")+";const mapHtml="+json.dumps(map_html).replace("<","\\u003c")+""";function show(n){const m=document.querySelector('main');
-for(const el of m.querySelectorAll('.js-plotly-plot')) Plotly.purge(el);m.replaceChildren();if(n===2)m.insertAdjacentHTML('afterbegin',mapHtml);document.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',i===n));
-for(const fig of pages[n]){const d=document.createElement('div');m.append(d);Plotly.newPlot(d,fig.data,fig.layout,{responsive:true,displaylogo:false})}}show(0);</script></html>""")
-
-
 def main():
     os.chdir(ROOT)
     data = {}
@@ -164,7 +101,6 @@ def main():
         ("restaurants",["Inspection months","Borough inspections","Cuisines","Grades","Violations","Mapping"],("Inspection months","month","events")),
     ]:
         workbook(Path(f"reports/excel/q1_{name}.xlsx"),{key:data[key] for key in sheets},*chart)
-    dashboard(data,Path("reports/q1_dashboard.html"))
 
 
 if __name__=="__main__":
